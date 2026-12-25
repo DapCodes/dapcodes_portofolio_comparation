@@ -1,0 +1,50 @@
+{
+  "gladys": {
+    "name": "Gladys (Project #27)",
+    "errors": [],
+    "failedRequests": [],
+    "shots": {
+      "home_top": "screenshots/gladys_home_top.png",
+      "home_about": "screenshots/gladys_home_about.png",
+      "home_skills": "screenshots/gladys_home_skills.png",
+      "home_contact": "screenshots/gladys_home_contact.png",
+      "works_top": "screenshots/gladys_works_top.png",
+      "works_scrolled": "screenshots/gladys_works_scrolled.png",
+      "blog_top": "screenshots/gladys_blog_top.png",
+      "blog_bottom": "screenshots/gladys_blog_bottom.png",
+      "about_top": "screenshots/gladys_about_top.png",
+      "about_scrolled": "screenshots/gladys_about_scrolled.png",
+      "contact_top": "screenshots/gladys_contact_top.png",
+      "contact_bottom": "screenshots/gladys_contact_bottom.png",
+      "mobile_home": "screenshots/gladys_mobile_home.png",
+      "mobile_works": "screenshots/gladys_mobile_works.png",
+      "mobile_blog": "screenshots/gladys_mobile_blog.png",
+      "mobile_about": "screenshots/gladys_mobile_about.png",
+      "mobile_contact": "screenshots/gladys_mobile_contact.png"
+    }
+  },
+  "vanessa": {
+    "name": "Vanessa Ivana (Project #28)",
+    "errors": [],
+    "failedRequests": [],
+    "shots": {
+      "home_top": "screenshots/vanessa_home_top.png",
+      "home_about": "screenshots/vanessa_home_about.png",
+      "home_skills": "screenshots/vanessa_home_skills.png",
+      "home_contact": "screenshots/vanessa_home_contact.png",
+      "works_top": "screenshots/vanessa_works_top.png",
+      "works_scrolled": "screenshots/vanessa_works_scrolled.png",
+      "blog_top": "screenshots/vanessa_blog_top.png",
+      "blog_bottom": "screenshots/vanessa_blog_bottom.png",
+      "about_top": "screenshots/vanessa_about_top.png",
+      "about_scrolled": "screenshots/vanessa_about_scrolled.png",
+      "contact_top": "screenshots/vanessa_contact_top.png",
+      "contact_bottom": "screenshots/vanessa_contact_bottom.png",
+      "mobile_home": "screenshots/vanessa_mobile_home.png",
+      "mobile_works": "screenshots/vanessa_mobile_works.png",
+      "mobile_blog": "screenshots/vanessa_mobile_blog.png",
+      "mobile_about": "screenshots/vanessa_mobile_about.png",
+      "mobile_contact": "screenshots/vanessa_mobile_contact.png"
+    }
+  }
+}
