@@ -28,16 +28,6 @@ function escapeHtml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function formatMB(filePath) {
-  const bytes = fs.statSync(filePath).size;
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-}
-
-const gZipName = 'Gladys_Portfolio_Flutter_Web.zip';
-const vZipName = 'Vanessa_Portfolio_Flutter_Web.zip';
-const gZipSize = formatMB(path.join(OUT_DIR, gZipName));
-const vZipSize = formatMB(path.join(OUT_DIR, vZipName));
-
 const g = results.gladys;
 const v = results.vanessa;
 const gErr = g.errors.length + g.failedRequests.length;
@@ -82,7 +72,7 @@ const html = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Handover &amp; Perbandingan Portofolio Flutter: Gladys (#27) &amp; Vanessa (#28)</title>
+  <title>Perbandingan Portofolio Flutter: Gladys (#27) &amp; Vanessa (#28)</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -194,41 +184,6 @@ const html = `<!DOCTYPE html>
     }
     .status-ok { color: #1d6437; font-weight: 600; font-size: 13px; margin: 4px 0 0; }
     .status-err { color: #9c1f1f; font-weight: 600; font-size: 13px; margin: 4px 0 0; }
-    .download-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      padding-top: 8px;
-      border-top: 1px solid #ece7e0;
-    }
-    .dl-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      min-height: 44px;
-      transition: opacity 0.15s ease;
-    }
-    .dl-btn:hover { opacity: 0.9; }
-    .dl-gladys {
-      background: #6A4C9C;
-      color: #ffffff;
-    }
-    .dl-vanessa {
-      background: #795A3E;
-      color: #ffffff;
-    }
-    .dl-meta {
-      font-size: 12.5px;
-      color: #5c534b;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
     .toolbar-row {
       display: flex;
       flex-wrap: wrap;
@@ -518,8 +473,8 @@ const html = `<!DOCTYPE html>
   <header>
     <div class="header-inner">
       <div>
-        <h1>Handover &amp; Perbandingan Portofolio Flutter</h1>
-        <p class="sub">Gladys (#27) vs Vanessa Ivana (#28) | Unduh source code (.zip), cek perbandingan tampilan, dan ikuti panduan setup dari 0.</p>
+        <h1>Perbandingan Portofolio Flutter</h1>
+        <p class="sub">Gladys (#27) vs Vanessa Ivana (#28) | Cek perbandingan tampilan dan ikuti panduan setup dari 0.</p>
       </div>
       <nav class="main-tabs" aria-label="Menu utama">
         <button class="tab-btn active" data-tab="compare">Perbandingan (${VIEWS.length})</button>
@@ -529,7 +484,7 @@ const html = `<!DOCTYPE html>
   </header>
 
   <main>
-    <section class="summary-grid" aria-label="Ringkasan dan unduh source code">
+    <section class="summary-grid" aria-label="Ringkasan">
       <div class="summary-card">
         <div>
           <h3>Gladys (#27): English Teacher</h3>
@@ -544,10 +499,6 @@ const html = `<!DOCTYPE html>
           <p class="${gErr === 0 ? 'status-ok' : 'status-err'}">
             Hasil cek otomatis: ${gErr} error (${g.errors.length} console, ${g.failedRequests.length} network)
           </p>
-        </div>
-        <div class="download-row">
-          <a class="dl-btn dl-gladys" href="${gZipName}" download="${gZipName}">Download Source Code Gladys</a>
-          <span class="dl-meta">${gZipName} (${gZipSize})</span>
         </div>
       </div>
 
@@ -565,10 +516,6 @@ const html = `<!DOCTYPE html>
           <p class="${vErr === 0 ? 'status-ok' : 'status-err'}">
             Hasil cek otomatis: ${vErr} error (${v.errors.length} console, ${v.failedRequests.length} network)
           </p>
-        </div>
-        <div class="download-row">
-          <a class="dl-btn dl-vanessa" href="${vZipName}" download="${vZipName}">Download Source Code Vanessa</a>
-          <span class="dl-meta">${vZipName} (${vZipSize})</span>
         </div>
       </div>
     </section>
@@ -661,18 +608,13 @@ flutter doctor</div>
       <article class="guide-step">
         <div class="step-head">
           <span class="step-num">3</span>
-          <h3>Download &amp; Ekstrak File Source Code (.zip)</h3>
+          <h3>Siapkan &amp; Ekstrak Folder Project (.zip)</h3>
         </div>
         <ol>
-          <li>Klik salah satu tombol download di atas:
-            <ul>
-              <li><strong>Gladys (#27):</strong> <a href="${gZipName}" download="${gZipName}">${gZipName}</a> (${gZipSize})</li>
-              <li><strong>Vanessa (#28):</strong> <a href="${vZipName}" download="${vZipName}">${vZipName}</a> (${vZipSize})</li>
-            </ul>
-          </li>
-          <li>Klik kanan file <code class="inline">.zip</code> yang sudah diunduh &gt; pilih <strong>Extract All...</strong> (jangan dibuka langsung dari dalam zip!).</li>
+          <li>Siapkan file arsip project (<code class="inline">Gladys_Portfolio_Flutter_Web.zip</code> atau <code class="inline">Vanessa_Portfolio_Flutter_Web.zip</code>), atau gunakan langsung folder project hasil kerja.</li>
+          <li>Jika masih berbentuk <code class="inline">.zip</code>, klik kanan file tersebut &gt; pilih <strong>Extract All...</strong> (jangan dibuka langsung dari dalam zip!).</li>
           <li>Simpan hasil ekstrak di folder yang mudah ditemukan, misalnya <code class="inline">C:\\flutter_projects\\</code>.</li>
-          <li>Buka folder hasil ekstrak di VS Code: <strong>File &gt; Open Folder...</strong> &gt; pilih folder <code class="inline">gladys_portfolio</code> atau <code class="inline">vanessa_portfolio</code> (folder yang langsung berisi <code class="inline">pubspec.yaml</code> dan folder <code class="inline">lib</code>).</li>
+          <li>Buka folder project di VS Code: <strong>File &gt; Open Folder...</strong> &gt; pilih folder <code class="inline">gladys_portfolio</code> atau <code class="inline">vanessa_portfolio</code> (folder yang langsung berisi <code class="inline">pubspec.yaml</code> dan folder <code class="inline">lib</code>).</li>
         </ol>
         <div class="note-box">
           <strong>Penting:</strong> File zip ini sengaja tidak menyertakan folder cache <code class="inline">build/</code> dan <code class="inline">.dart_tool/</code> agar ukuran file kecil dan bersih. Keduanya akan otomatis dibuat ulang oleh Flutter pada Langkah 4.

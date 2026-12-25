@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Handover &amp; Perbandingan Portofolio Flutter: Gladys (#27) &amp; Vanessa (#28)</title>
+  <title>Perbandingan Portofolio Flutter: Gladys (#27) &amp; Vanessa (#28)</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -115,41 +115,6 @@
     }
     .status-ok { color: #1d6437; font-weight: 600; font-size: 13px; margin: 4px 0 0; }
     .status-err { color: #9c1f1f; font-weight: 600; font-size: 13px; margin: 4px 0 0; }
-    .download-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      padding-top: 8px;
-      border-top: 1px solid #ece7e0;
-    }
-    .dl-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      min-height: 44px;
-      transition: opacity 0.15s ease;
-    }
-    .dl-btn:hover { opacity: 0.9; }
-    .dl-gladys {
-      background: #6A4C9C;
-      color: #ffffff;
-    }
-    .dl-vanessa {
-      background: #795A3E;
-      color: #ffffff;
-    }
-    .dl-meta {
-      font-size: 12.5px;
-      color: #5c534b;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
     .toolbar-row {
       display: flex;
       flex-wrap: wrap;
@@ -439,8 +404,8 @@
   <header>
     <div class="header-inner">
       <div>
-        <h1>Handover &amp; Perbandingan Portofolio Flutter</h1>
-        <p class="sub">Gladys (#27) vs Vanessa Ivana (#28) | Unduh source code (.zip), cek perbandingan tampilan, dan ikuti panduan setup dari 0.</p>
+        <h1>Perbandingan Portofolio Flutter</h1>
+        <p class="sub">Gladys (#27) vs Vanessa Ivana (#28) | Cek perbandingan tampilan dan ikuti panduan setup dari 0.</p>
       </div>
       <nav class="main-tabs" aria-label="Menu utama">
         <button class="tab-btn active" data-tab="compare">Perbandingan (17)</button>
@@ -450,7 +415,7 @@
   </header>
 
   <main>
-    <section class="summary-grid" aria-label="Ringkasan dan unduh source code">
+    <section class="summary-grid" aria-label="Ringkasan">
       <div class="summary-card">
         <div>
           <h3>Gladys (#27): English Teacher</h3>
@@ -465,10 +430,6 @@
           <p class="status-ok">
             Hasil cek otomatis: 0 error (0 console, 0 network)
           </p>
-        </div>
-        <div class="download-row">
-          <a class="dl-btn dl-gladys" href="Gladys_Portfolio_Flutter_Web.zip" download="Gladys_Portfolio_Flutter_Web.zip">Download Source Code Gladys</a>
-          <span class="dl-meta">Gladys_Portfolio_Flutter_Web.zip (0.95 MB)</span>
         </div>
       </div>
 
@@ -486,10 +447,6 @@
           <p class="status-ok">
             Hasil cek otomatis: 0 error (0 console, 0 network)
           </p>
-        </div>
-        <div class="download-row">
-          <a class="dl-btn dl-vanessa" href="Vanessa_Portfolio_Flutter_Web.zip" download="Vanessa_Portfolio_Flutter_Web.zip">Download Source Code Vanessa</a>
-          <span class="dl-meta">Vanessa_Portfolio_Flutter_Web.zip (1.46 MB)</span>
         </div>
       </div>
     </section>
@@ -1040,18 +997,13 @@ flutter doctor</div>
       <article class="guide-step">
         <div class="step-head">
           <span class="step-num">3</span>
-          <h3>Download &amp; Ekstrak File Source Code (.zip)</h3>
+          <h3>Siapkan &amp; Ekstrak Folder Project (.zip)</h3>
         </div>
         <ol>
-          <li>Klik salah satu tombol download di atas:
-            <ul>
-              <li><strong>Gladys (#27):</strong> <a href="Gladys_Portfolio_Flutter_Web.zip" download="Gladys_Portfolio_Flutter_Web.zip">Gladys_Portfolio_Flutter_Web.zip</a> (0.95 MB)</li>
-              <li><strong>Vanessa (#28):</strong> <a href="Vanessa_Portfolio_Flutter_Web.zip" download="Vanessa_Portfolio_Flutter_Web.zip">Vanessa_Portfolio_Flutter_Web.zip</a> (1.46 MB)</li>
-            </ul>
-          </li>
-          <li>Klik kanan file <code class="inline">.zip</code> yang sudah diunduh &gt; pilih <strong>Extract All...</strong> (jangan dibuka langsung dari dalam zip!).</li>
+          <li>Siapkan file arsip project (<code class="inline">Gladys_Portfolio_Flutter_Web.zip</code> atau <code class="inline">Vanessa_Portfolio_Flutter_Web.zip</code>), atau gunakan langsung folder project hasil kerja.</li>
+          <li>Jika masih berbentuk <code class="inline">.zip</code>, klik kanan file tersebut &gt; pilih <strong>Extract All...</strong> (jangan dibuka langsung dari dalam zip!).</li>
           <li>Simpan hasil ekstrak di folder yang mudah ditemukan, misalnya <code class="inline">C:\flutter_projects\</code>.</li>
-          <li>Buka folder hasil ekstrak di VS Code: <strong>File &gt; Open Folder...</strong> &gt; pilih folder <code class="inline">gladys_portfolio</code> atau <code class="inline">vanessa_portfolio</code> (folder yang langsung berisi <code class="inline">pubspec.yaml</code> dan folder <code class="inline">lib</code>).</li>
+          <li>Buka folder project di VS Code: <strong>File &gt; Open Folder...</strong> &gt; pilih folder <code class="inline">gladys_portfolio</code> atau <code class="inline">vanessa_portfolio</code> (folder yang langsung berisi <code class="inline">pubspec.yaml</code> dan folder <code class="inline">lib</code>).</li>
         </ol>
         <div class="note-box">
           <strong>Penting:</strong> File zip ini sengaja tidak menyertakan folder cache <code class="inline">build/</code> dan <code class="inline">.dart_tool/</code> agar ukuran file kecil dan bersih. Keduanya akan otomatis dibuat ulang oleh Flutter pada Langkah 4.
