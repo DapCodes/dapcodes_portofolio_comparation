@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Perbandingan Portofolio Flutter: Gladys (#27) vs Vanessa (#28)</title>
+  <title>Handover &amp; Perbandingan Portofolio Flutter: Gladys (#27) &amp; Vanessa (#28)</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -11,12 +11,13 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: #f5f3f0;
       color: #26201c;
-      line-height: 1.5;
+      line-height: 1.6;
     }
+    a, button { cursor: pointer; }
     header {
       background: #ffffff;
       border-bottom: 1px solid #dfd9d1;
-      padding: 24px 28px;
+      padding: 20px 28px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -34,57 +35,64 @@
       margin: 0;
       font-size: 20px;
       font-weight: 700;
+      color: #1f1915;
     }
     .sub {
       margin: 4px 0 0;
       font-size: 13.5px;
-      color: #5f5750;
+      color: #5c534b;
     }
-    .filters {
+    .main-tabs {
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
-    .filter-btn {
-      cursor: pointer;
+    .tab-btn {
       border: 1px solid #c9c0b6;
-      background: #fff;
+      background: #ffffff;
       color: #26201c;
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 8px;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 600;
+      min-height: 40px;
     }
-    .filter-btn:hover { background: #f2ece5; }
-    .filter-btn.active {
+    .tab-btn:hover { background: #f2ece5; }
+    .tab-btn.active {
       background: #26201c;
-      color: #fff;
+      color: #ffffff;
       border-color: #26201c;
     }
     main {
       max-width: 1480px;
-      margin: 24px auto 48px;
+      margin: 24px auto 60px;
       padding: 0 24px;
     }
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
       margin-bottom: 24px;
     }
     .summary-card {
-      background: #fff;
+      background: #ffffff;
       border: 1px solid #dfd9d1;
       border-radius: 12px;
-      padding: 18px 20px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
     }
     .summary-card h3 {
-      margin: 0 0 8px;
-      font-size: 16px;
+      margin: 0;
+      font-size: 17px;
+      color: #1f1915;
     }
     .swatches {
       display: flex;
       gap: 8px;
-      margin: 10px 0 12px;
+      margin: 10px 0 8px;
       flex-wrap: wrap;
     }
     .swatch {
@@ -102,13 +110,77 @@
       width: 14px;
       height: 14px;
       border-radius: 3px;
-      border: 1px solid rgba(0,0,0,0.12);
+      border: 1px solid rgba(0,0,0,0.14);
       display: inline-block;
     }
-    .status-ok { color: #1f6a3b; font-weight: 600; font-size: 13px; }
-    .status-err { color: #a12020; font-weight: 600; font-size: 13px; }
+    .status-ok { color: #1d6437; font-weight: 600; font-size: 13px; margin: 4px 0 0; }
+    .status-err { color: #9c1f1f; font-weight: 600; font-size: 13px; margin: 4px 0 0; }
+    .download-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #ece7e0;
+    }
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 44px;
+      transition: opacity 0.15s ease;
+    }
+    .dl-btn:hover { opacity: 0.9; }
+    .dl-gladys {
+      background: #6A4C9C;
+      color: #ffffff;
+    }
+    .dl-vanessa {
+      background: #795A3E;
+      color: #ffffff;
+    }
+    .dl-meta {
+      font-size: 12.5px;
+      color: #5c534b;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      border: 1px solid #c9c0b6;
+      background: #ffffff;
+      color: #26201c;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      min-height: 40px;
+    }
+    .filter-btn:hover { background: #f2ece5; }
+    .filter-btn.active {
+      background: #402711;
+      color: #ffffff;
+      border-color: #402711;
+    }
     .compare-card {
-      background: #fff;
+      background: #ffffff;
       border: 1px solid #dfd9d1;
       border-radius: 12px;
       padding: 20px;
@@ -130,7 +202,7 @@
     .card-head p {
       margin: 0;
       font-size: 13.5px;
-      color: #5f5750;
+      color: #5c534b;
     }
     .badge {
       display: inline-block;
@@ -173,7 +245,7 @@
       padding: 8px 12px;
       font-size: 13px;
       font-weight: 600;
-      background: #fff;
+      background: #ffffff;
       border-bottom: 1px solid #e3dcd4;
     }
     .dot {
@@ -181,6 +253,7 @@
       height: 10px;
       border-radius: 50%;
       display: inline-block;
+      flex-shrink: 0;
     }
     .dot-lilac { background: #6A4C9C; }
     .dot-walnut { background: #795A3E; }
@@ -190,10 +263,156 @@
       height: auto;
       cursor: zoom-in;
     }
+
+    /* Setup Tutorial Section */
+    .guide-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .guide-intro {
+      background: #ffffff;
+      border: 1px solid #dfd9d1;
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+    .guide-intro h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+    .guide-step {
+      background: #ffffff;
+      border: 1px solid #dfd9d1;
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #26201c;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-head h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .guide-step p, .guide-step li {
+      font-size: 14.5px;
+      color: #362f2a;
+    }
+    .guide-step ul, .guide-step ol {
+      margin: 8px 0 12px;
+      padding-left: 22px;
+    }
+    .guide-step li { margin-bottom: 6px; }
+    .os-tabs {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .os-btn {
+      border: 1px solid #c9c0b6;
+      background: #faf8f5;
+      color: #26201c;
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      min-height: 38px;
+    }
+    .os-btn.active {
+      background: #6A4C9C;
+      color: #ffffff;
+      border-color: #6A4C9C;
+    }
+    .code-box {
+      position: relative;
+      background: #231e1b;
+      color: #f6f2ed;
+      border-radius: 10px;
+      padding: 14px 16px;
+      padding-right: 92px;
+      margin: 10px 0 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.55;
+      white-space: pre;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #3d3530;
+      color: #ffffff;
+      border: 1px solid #635852;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      min-height: 32px;
+    }
+    .copy-btn:hover { background: #524741; }
+    .note-box {
+      background: #f8f4ee;
+      border: 1px solid #dfd3c3;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #3d2c1c;
+      margin: 10px 0;
+    }
+    table.folder-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    table.folder-table th, table.folder-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid #e6dfd7;
+      vertical-align: top;
+    }
+    table.folder-table th {
+      background: #faf8f5;
+      font-weight: 700;
+      color: #26201c;
+    }
+    code.inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #f0ebe4;
+      color: #3b2412;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .trouble-item {
+      border-top: 1px solid #ece7e0;
+      padding: 12px 0;
+    }
+    .trouble-item:first-child { border-top: none; padding-top: 4px; }
+    .trouble-item strong { display: block; margin-bottom: 4px; color: #1f1915; }
+
+    .hidden { display: none !important; }
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(20, 16, 14, 0.86);
+      background: rgba(20, 16, 14, 0.88);
       display: none;
       align-items: center;
       justify-content: center;
@@ -209,7 +428,10 @@
       background: #fff;
     }
     @media (max-width: 820px) {
+      header { padding: 16px 18px; }
+      main { padding: 0 16px; }
       .summary-grid, .pair { grid-template-columns: 1fr; }
+      .guide-step { padding: 18px; }
     }
   </style>
 </head>
@@ -217,508 +439,772 @@
   <header>
     <div class="header-inner">
       <div>
-        <h1>Perbandingan Portofolio Flutter: Gladys (#27) vs Vanessa Ivana (#28)</h1>
-        <p class="sub">Seluruh 17 tampilan (Desktop &amp; Mobile) diambil langsung dari build web terbaru. Klik gambar mana saja untuk memperbesar.</p>
+        <h1>Handover &amp; Perbandingan Portofolio Flutter</h1>
+        <p class="sub">Gladys (#27) vs Vanessa Ivana (#28) | Unduh source code (.zip), cek perbandingan tampilan, dan ikuti panduan setup dari 0.</p>
       </div>
-      <nav class="filters" aria-label="Filter tampilan">
-        <button class="filter-btn active" data-filter="all">Semua (17)</button>
-        <button class="filter-btn" data-filter="desktop">Desktop (12)</button>
-        <button class="filter-btn" data-filter="mobile">Mobile (5)</button>
+      <nav class="main-tabs" aria-label="Menu utama">
+        <button class="tab-btn active" data-tab="compare">Perbandingan (17)</button>
+        <button class="tab-btn" data-tab="guide">Panduan Setup dari 0</button>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="summary-grid">
+    <section class="summary-grid" aria-label="Ringkasan dan unduh source code">
       <div class="summary-card">
-        <h3>Gladys (#27): English Teacher</h3>
-        <div class="swatches">
-          <span class="swatch"><i style="background:#FCFBFD"></i>#FCFBFD</span>
-          <span class="swatch"><i style="background:#F2ECF9"></i>#F2ECF9</span>
-          <span class="swatch"><i style="background:#B39DDB"></i>#B39DDB</span>
-          <span class="swatch"><i style="background:#6A4C9C"></i>#6A4C9C</span>
-          <span class="swatch"><i style="background:#231B30"></i>#231B30</span>
+        <div>
+          <h3>Gladys (#27): English Teacher</h3>
+          <div class="swatches">
+            <span class="swatch"><i style="background:#FCFBFD"></i>#FCFBFD</span>
+            <span class="swatch"><i style="background:#F2ECF9"></i>#F2ECF9</span>
+            <span class="swatch"><i style="background:#B39DDB"></i>#B39DDB</span>
+            <span class="swatch"><i style="background:#6A4C9C"></i>#6A4C9C</span>
+            <span class="swatch"><i style="background:#231B30"></i>#231B30</span>
+          </div>
+          <p class="sub">Font: Lora + DM Sans | Folder asli: 27. FLUTTER WEB - PORTFOLIO GLADYS</p>
+          <p class="status-ok">
+            Hasil cek otomatis: 0 error (0 console, 0 network)
+          </p>
         </div>
-        <p class="sub">Font: Lora + DM Sans | URL lokal: http://127.0.0.1:8090</p>
-        <p class="status-ok">
-          Console error / HTTP >= 400: 0 (0 console, 0 network)
-        </p>
+        <div class="download-row">
+          <a class="dl-btn dl-gladys" href="Gladys_Portfolio_Flutter_Web.zip" download="Gladys_Portfolio_Flutter_Web.zip">Download Source Code Gladys</a>
+          <span class="dl-meta">Gladys_Portfolio_Flutter_Web.zip (0.95 MB)</span>
+        </div>
       </div>
+
       <div class="summary-card">
-        <h3>Vanessa Ivana (#28): Bisnis, Administrasi &amp; HR</h3>
-        <div class="swatches">
-          <span class="swatch"><i style="background:#F1E4D3"></i>#F1E4D3</span>
-          <span class="swatch"><i style="background:#D5B39A"></i>#D5B39A</span>
-          <span class="swatch"><i style="background:#B88C73"></i>#B88C73</span>
-          <span class="swatch"><i style="background:#795A3E"></i>#795A3E</span>
-          <span class="swatch"><i style="background:#402711"></i>#402711</span>
+        <div>
+          <h3>Vanessa Ivana (#28): Bisnis, Administrasi &amp; HR</h3>
+          <div class="swatches">
+            <span class="swatch"><i style="background:#F1E4D3"></i>#F1E4D3</span>
+            <span class="swatch"><i style="background:#D5B39A"></i>#D5B39A</span>
+            <span class="swatch"><i style="background:#B88C73"></i>#B88C73</span>
+            <span class="swatch"><i style="background:#795A3E"></i>#795A3E</span>
+            <span class="swatch"><i style="background:#402711"></i>#402711</span>
+          </div>
+          <p class="sub">Font: Playfair Display + Plus Jakarta Sans | Folder asli: 28. FLUTTER WEB - PORTFOLIO VANESSA</p>
+          <p class="status-ok">
+            Hasil cek otomatis: 0 error (0 console, 0 network)
+          </p>
         </div>
-        <p class="sub">Font: Playfair Display + Plus Jakarta Sans | URL lokal: http://127.0.0.1:8091</p>
-        <p class="status-ok">
-          Console error / HTTP >= 400: 0 (0 console, 0 network)
-        </p>
+        <div class="download-row">
+          <a class="dl-btn dl-vanessa" href="Vanessa_Portfolio_Flutter_Web.zip" download="Vanessa_Portfolio_Flutter_Web.zip">Download Source Code Vanessa</a>
+          <span class="dl-meta">Vanessa_Portfolio_Flutter_Web.zip (1.46 MB)</span>
+        </div>
       </div>
     </section>
 
-    
-      <section class="compare-card" data-group="desktop">
-        <div class="card-head">
-          <div>
-            <span class="badge badge-desktop">Desktop 1280x800</span>
-            <h2>Home: Hero &amp; Navbar</h2>
-            <p>Navbar &amp; footer sama; posisi hero dibalik (Gladys: teks kiri + foto bundar kanan, Vanessa: foto rounded kiri + teks &amp; tombol kanan)</p>
-          </div>
-          <span class="route-pill">#/</span>
+    <!-- Panel Perbandingan Tampilan -->
+    <div id="panel-compare">
+      <div class="toolbar-row">
+        <p class="sub" style="margin:0;">Klik gambar mana saja untuk memperbesar. Tekan tombol <code class="inline">Esc</code> untuk menutup.</p>
+        <div class="filters" aria-label="Filter ukuran layar">
+          <button class="filter-btn active" data-filter="all">Semua (17)</button>
+          <button class="filter-btn" data-filter="desktop">Desktop (12)</button>
+          <button class="filter-btn" data-filter="mobile">Mobile (5)</button>
         </div>
-        <div class="pair ">
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-lilac"></span>
-              Gladys (#27) - Lilac / English Teacher
-            </figcaption>
-            <img src="screenshots/gladys_home_top.png" alt="Gladys Home: Hero &amp; Navbar" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-walnut"></span>
-              Vanessa Ivana (#28) - Cream &amp; Walnut / Bisnis &amp; HR
-            </figcaption>
-            <img src="screenshots/vanessa_home_top.png" alt="Vanessa Home: Hero &amp; Navbar" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
+      </div>
+      
+    <section class="compare-card" data-group="desktop">
+      <div class="card-head">
+        <div>
+          <span class="badge badge-desktop">Desktop 1280x800</span>
+          <h2>Home: Hero &amp; Navbar</h2>
+          <p>Navbar dan footer sama; posisi hero dibalik (Gladys: teks kiri + foto bundar kanan, Vanessa: foto rounded kiri + teks &amp; tombol kanan)</p>
         </div>
-      </section>
+        <span class="route-pill">#/</span>
+      </div>
+      <div class="pair ">
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-lilac"></span>
+            Gladys (#27): Lilac / English Teacher
+          </figcaption>
+          <img src="screenshots/gladys_home_top.png" alt="Gladys Home: Hero &amp; Navbar" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-walnut"></span>
+            Vanessa Ivana (#28): Cream &amp; Walnut / Bisnis &amp; HR
+          </figcaption>
+          <img src="screenshots/vanessa_home_top.png" alt="Vanessa Home: Hero &amp; Navbar" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+      </div>
+    </section>
 
-      <section class="compare-card" data-group="desktop">
-        <div class="card-head">
-          <div>
-            <span class="badge badge-desktop">Desktop 1280x800</span>
-            <h2>Home: About / Tentang Saya</h2>
-            <p>Posisi dibalik (Gladys: panel kiri + bio kanan, Vanessa: bio kiri + panel Fokus Bidang kanan)</p>
-          </div>
-          <span class="route-pill">#/</span>
+    <section class="compare-card" data-group="desktop">
+      <div class="card-head">
+        <div>
+          <span class="badge badge-desktop">Desktop 1280x800</span>
+          <h2>Home: About / Tentang Saya</h2>
+          <p>Posisi dibalik (Gladys: panel kiri + bio kanan, Vanessa: bio kiri + panel Fokus Bidang kanan)</p>
         </div>
-        <div class="pair ">
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-lilac"></span>
-              Gladys (#27) - Lilac / English Teacher
-            </figcaption>
-            <img src="screenshots/gladys_home_about.png" alt="Gladys Home: About / Tentang Saya" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-walnut"></span>
-              Vanessa Ivana (#28) - Cream &amp; Walnut / Bisnis &amp; HR
-            </figcaption>
-            <img src="screenshots/vanessa_home_about.png" alt="Vanessa Home: About / Tentang Saya" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-        </div>
-      </section>
+        <span class="route-pill">#/</span>
+      </div>
+      <div class="pair ">
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-lilac"></span>
+            Gladys (#27): Lilac / English Teacher
+          </figcaption>
+          <img src="screenshots/gladys_home_about.png" alt="Gladys Home: About / Tentang Saya" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-walnut"></span>
+            Vanessa Ivana (#28): Cream &amp; Walnut / Bisnis &amp; HR
+          </figcaption>
+          <img src="screenshots/vanessa_home_about.png" alt="Vanessa Home: About / Tentang Saya" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+      </div>
+    </section>
 
-      <section class="compare-card" data-group="desktop">
-        <div class="card-head">
-          <div>
-            <span class="badge badge-desktop">Desktop 1280x800</span>
-            <h2>Home: What I do? / Kemampuan</h2>
-            <p>Gladys: grid 2x2; Vanessa: grid 3x2 (3 kolom)</p>
-          </div>
-          <span class="route-pill">#/</span>
+    <section class="compare-card" data-group="desktop">
+      <div class="card-head">
+        <div>
+          <span class="badge badge-desktop">Desktop 1280x800</span>
+          <h2>Home: What I do? / Kemampuan</h2>
+          <p>Gladys: grid 2x2; Vanessa: grid 3x2 (3 kolom)</p>
         </div>
-        <div class="pair ">
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-lilac"></span>
-              Gladys (#27) - Lilac / English Teacher
-            </figcaption>
-            <img src="screenshots/gladys_home_skills.png" alt="Gladys Home: What I do? / Kemampuan" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-walnut"></span>
-              Vanessa Ivana (#28) - Cream &amp; Walnut / Bisnis &amp; HR
-            </figcaption>
-            <img src="screenshots/vanessa_home_skills.png" alt="Vanessa Home: What I do? / Kemampuan" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-        </div>
-      </section>
+        <span class="route-pill">#/</span>
+      </div>
+      <div class="pair ">
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-lilac"></span>
+            Gladys (#27): Lilac / English Teacher
+          </figcaption>
+          <img src="screenshots/gladys_home_skills.png" alt="Gladys Home: What I do? / Kemampuan" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-walnut"></span>
+            Vanessa Ivana (#28): Cream &amp; Walnut / Bisnis &amp; HR
+          </figcaption>
+          <img src="screenshots/vanessa_home_skills.png" alt="Vanessa Home: What I do? / Kemampuan" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+      </div>
+    </section>
 
-      <section class="compare-card" data-group="desktop">
-        <div class="card-head">
-          <div>
-            <span class="badge badge-desktop">Desktop 1280x800</span>
-            <h2>Home: Form Kontak &amp; Footer</h2>
-            <p>Gladys: form 2 kolom; Vanessa: form 1 kolom rapi di tengah, footer menempel di bawah</p>
-          </div>
-          <span class="route-pill">#/</span>
+    <section class="compare-card" data-group="desktop">
+      <div class="card-head">
+        <div>
+          <span class="badge badge-desktop">Desktop 1280x800</span>
+          <h2>Home: Form Kontak &amp; Footer</h2>
+          <p>Gladys: form 2 kolom; Vanessa: form 1 kolom rapi di tengah, footer menempel di bawah</p>
         </div>
-        <div class="pair ">
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-lilac"></span>
-              Gladys (#27) - Lilac / English Teacher
-            </figcaption>
-            <img src="screenshots/gladys_home_contact.png" alt="Gladys Home: Form Kontak &amp; Footer" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-walnut"></span>
-              Vanessa Ivana (#28) - Cream &amp; Walnut / Bisnis &amp; HR
-            </figcaption>
-            <img src="screenshots/vanessa_home_contact.png" alt="Vanessa Home: Form Kontak &amp; Footer" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-        </div>
-      </section>
+        <span class="route-pill">#/</span>
+      </div>
+      <div class="pair ">
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-lilac"></span>
+            Gladys (#27): Lilac / English Teacher
+          </figcaption>
+          <img src="screenshots/gladys_home_contact.png" alt="Gladys Home: Form Kontak &amp; Footer" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-walnut"></span>
+            Vanessa Ivana (#28): Cream &amp; Walnut / Bisnis &amp; HR
+          </figcaption>
+          <img src="screenshots/vanessa_home_contact.png" alt="Vanessa Home: Form Kontak &amp; Footer" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+      </div>
+    </section>
 
-      <section class="compare-card" data-group="desktop">
-        <div class="card-head">
-          <div>
-            <span class="badge badge-desktop">Desktop 1280x800</span>
-            <h2>Works: Banner Atas</h2>
-            <p>Banner gambar + SliverAppBar dengan navbar transparan lembut</p>
-          </div>
-          <span class="route-pill">#/works</span>
+    <section class="compare-card" data-group="desktop">
+      <div class="card-head">
+        <div>
+          <span class="badge badge-desktop">Desktop 1280x800</span>
+          <h2>Works: Banner Atas</h2>
+          <p>Banner gambar + SliverAppBar dengan navbar transparan lembut</p>
         </div>
-        <div class="pair ">
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-lilac"></span>
-              Gladys (#27) - Lilac / English Teacher
-            </figcaption>
-            <img src="screenshots/gladys_works_top.png" alt="Gladys Works: Banner Atas" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-walnut"></span>
-              Vanessa Ivana (#28) - Cream &amp; Walnut / Bisnis &amp; HR
-            </figcaption>
-            <img src="screenshots/vanessa_works_top.png" alt="Vanessa Works: Banner Atas" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-        </div>
-      </section>
+        <span class="route-pill">#/works</span>
+      </div>
+      <div class="pair ">
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-lilac"></span>
+            Gladys (#27): Lilac / English Teacher
+          </figcaption>
+          <img src="screenshots/gladys_works_top.png" alt="Gladys Works: Banner Atas" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-walnut"></span>
+            Vanessa Ivana (#28): Cream &amp; Walnut / Bisnis &amp; HR
+          </figcaption>
+          <img src="screenshots/vanessa_works_top.png" alt="Vanessa Works: Banner Atas" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+      </div>
+    </section>
 
-      <section class="compare-card" data-group="desktop">
-        <div class="card-head">
-          <div>
-            <span class="badge badge-desktop">Desktop 1280x800</span>
-            <h2>Works: Scroll &amp; Showcase</h2>
-            <p>Gladys: baris selang-seling; Vanessa: grid kartu 2x2</p>
-          </div>
-          <span class="route-pill">#/works</span>
+    <section class="compare-card" data-group="desktop">
+      <div class="card-head">
+        <div>
+          <span class="badge badge-desktop">Desktop 1280x800</span>
+          <h2>Works: Scroll &amp; Showcase</h2>
+          <p>Gladys: baris selang-seling; Vanessa: grid kartu 2x2</p>
         </div>
-        <div class="pair ">
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-lilac"></span>
-              Gladys (#27) - Lilac / English Teacher
-            </figcaption>
-            <img src="screenshots/gladys_works_scrolled.png" alt="Gladys Works: Scroll &amp; Showcase" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-walnut"></span>
-              Vanessa Ivana (#28) - Cream &amp; Walnut / Bisnis &amp; HR
-            </figcaption>
-            <img src="screenshots/vanessa_works_scrolled.png" alt="Vanessa Works: Scroll &amp; Showcase" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-        </div>
-      </section>
+        <span class="route-pill">#/works</span>
+      </div>
+      <div class="pair ">
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-lilac"></span>
+            Gladys (#27): Lilac / English Teacher
+          </figcaption>
+          <img src="screenshots/gladys_works_scrolled.png" alt="Gladys Works: Scroll &amp; Showcase" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-walnut"></span>
+            Vanessa Ivana (#28): Cream &amp; Walnut / Bisnis &amp; HR
+          </figcaption>
+          <img src="screenshots/vanessa_works_scrolled.png" alt="Vanessa Works: Scroll &amp; Showcase" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+      </div>
+    </section>
 
-      <section class="compare-card" data-group="desktop">
-        <div class="card-head">
-          <div>
-            <span class="badge badge-desktop">Desktop 1280x800</span>
-            <h2>Blog: Banner &amp; Artikel</h2>
-            <p>Gladys: balok judul penuh warna; Vanessa: judul editorial bersih dengan garis pemisah</p>
-          </div>
-          <span class="route-pill">#/blog</span>
+    <section class="compare-card" data-group="desktop">
+      <div class="card-head">
+        <div>
+          <span class="badge badge-desktop">Desktop 1280x800</span>
+          <h2>Blog: Banner &amp; Artikel</h2>
+          <p>Gladys: balok judul penuh warna; Vanessa: judul editorial bersih dengan garis pemisah</p>
         </div>
-        <div class="pair ">
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-lilac"></span>
-              Gladys (#27) - Lilac / English Teacher
-            </figcaption>
-            <img src="screenshots/gladys_blog_top.png" alt="Gladys Blog: Banner &amp; Artikel" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-walnut"></span>
-              Vanessa Ivana (#28) - Cream &amp; Walnut / Bisnis &amp; HR
-            </figcaption>
-            <img src="screenshots/vanessa_blog_top.png" alt="Vanessa Blog: Banner &amp; Artikel" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-        </div>
-      </section>
+        <span class="route-pill">#/blog</span>
+      </div>
+      <div class="pair ">
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-lilac"></span>
+            Gladys (#27): Lilac / English Teacher
+          </figcaption>
+          <img src="screenshots/gladys_blog_top.png" alt="Gladys Blog: Banner &amp; Artikel" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-walnut"></span>
+            Vanessa Ivana (#28): Cream &amp; Walnut / Bisnis &amp; HR
+          </figcaption>
+          <img src="screenshots/vanessa_blog_top.png" alt="Vanessa Blog: Banner &amp; Artikel" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+      </div>
+    </section>
 
-      <section class="compare-card" data-group="desktop">
-        <div class="card-head">
-          <div>
-            <span class="badge badge-desktop">Desktop 1280x960</span>
-            <h2>Blog: Sticky Footer (1280x960)</h2>
-            <p>Pengecekan footer tetap menempel rapat di paling bawah layar tinggi</p>
-          </div>
-          <span class="route-pill">#/blog</span>
+    <section class="compare-card" data-group="desktop">
+      <div class="card-head">
+        <div>
+          <span class="badge badge-desktop">Desktop 1280x960</span>
+          <h2>Blog: Sticky Footer (1280x960)</h2>
+          <p>Pengecekan footer tetap menempel rapat di paling bawah layar tinggi</p>
         </div>
-        <div class="pair ">
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-lilac"></span>
-              Gladys (#27) - Lilac / English Teacher
-            </figcaption>
-            <img src="screenshots/gladys_blog_bottom.png" alt="Gladys Blog: Sticky Footer (1280x960)" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-walnut"></span>
-              Vanessa Ivana (#28) - Cream &amp; Walnut / Bisnis &amp; HR
-            </figcaption>
-            <img src="screenshots/vanessa_blog_bottom.png" alt="Vanessa Blog: Sticky Footer (1280x960)" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-        </div>
-      </section>
+        <span class="route-pill">#/blog</span>
+      </div>
+      <div class="pair ">
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-lilac"></span>
+            Gladys (#27): Lilac / English Teacher
+          </figcaption>
+          <img src="screenshots/gladys_blog_bottom.png" alt="Gladys Blog: Sticky Footer (1280x960)" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-walnut"></span>
+            Vanessa Ivana (#28): Cream &amp; Walnut / Bisnis &amp; HR
+          </figcaption>
+          <img src="screenshots/vanessa_blog_bottom.png" alt="Vanessa Blog: Sticky Footer (1280x960)" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+      </div>
+    </section>
 
-      <section class="compare-card" data-group="desktop">
-        <div class="card-head">
-          <div>
-            <span class="badge badge-desktop">Desktop 1280x800</span>
-            <h2>About: Profil &amp; Foto</h2>
-            <p>Gladys: 2 kolom; Vanessa: foto rounded &amp; bio rata tengah</p>
-          </div>
-          <span class="route-pill">#/about</span>
+    <section class="compare-card" data-group="desktop">
+      <div class="card-head">
+        <div>
+          <span class="badge badge-desktop">Desktop 1280x800</span>
+          <h2>About: Profil &amp; Foto</h2>
+          <p>Gladys: 2 kolom; Vanessa: foto rounded &amp; bio rata tengah</p>
         </div>
-        <div class="pair ">
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-lilac"></span>
-              Gladys (#27) - Lilac / English Teacher
-            </figcaption>
-            <img src="screenshots/gladys_about_top.png" alt="Gladys About: Profil &amp; Foto" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-walnut"></span>
-              Vanessa Ivana (#28) - Cream &amp; Walnut / Bisnis &amp; HR
-            </figcaption>
-            <img src="screenshots/vanessa_about_top.png" alt="Vanessa About: Profil &amp; Foto" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-        </div>
-      </section>
+        <span class="route-pill">#/about</span>
+      </div>
+      <div class="pair ">
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-lilac"></span>
+            Gladys (#27): Lilac / English Teacher
+          </figcaption>
+          <img src="screenshots/gladys_about_top.png" alt="Gladys About: Profil &amp; Foto" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-walnut"></span>
+            Vanessa Ivana (#28): Cream &amp; Walnut / Bisnis &amp; HR
+          </figcaption>
+          <img src="screenshots/vanessa_about_top.png" alt="Vanessa About: Profil &amp; Foto" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+      </div>
+    </section>
 
-      <section class="compare-card" data-group="desktop">
-        <div class="card-head">
-          <div>
-            <span class="badge badge-desktop">Desktop 1280x800</span>
-            <h2>About: Layanan / Pengalaman</h2>
-            <p>Gladys: baris zigzag; Vanessa: grid kartu 2x2</p>
-          </div>
-          <span class="route-pill">#/about</span>
+    <section class="compare-card" data-group="desktop">
+      <div class="card-head">
+        <div>
+          <span class="badge badge-desktop">Desktop 1280x800</span>
+          <h2>About: Layanan / Pengalaman</h2>
+          <p>Gladys: baris zigzag; Vanessa: grid kartu 2x2</p>
         </div>
-        <div class="pair ">
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-lilac"></span>
-              Gladys (#27) - Lilac / English Teacher
-            </figcaption>
-            <img src="screenshots/gladys_about_scrolled.png" alt="Gladys About: Layanan / Pengalaman" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-walnut"></span>
-              Vanessa Ivana (#28) - Cream &amp; Walnut / Bisnis &amp; HR
-            </figcaption>
-            <img src="screenshots/vanessa_about_scrolled.png" alt="Vanessa About: Layanan / Pengalaman" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-        </div>
-      </section>
+        <span class="route-pill">#/about</span>
+      </div>
+      <div class="pair ">
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-lilac"></span>
+            Gladys (#27): Lilac / English Teacher
+          </figcaption>
+          <img src="screenshots/gladys_about_scrolled.png" alt="Gladys About: Layanan / Pengalaman" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-walnut"></span>
+            Vanessa Ivana (#28): Cream &amp; Walnut / Bisnis &amp; HR
+          </figcaption>
+          <img src="screenshots/vanessa_about_scrolled.png" alt="Vanessa About: Layanan / Pengalaman" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+      </div>
+    </section>
 
-      <section class="compare-card" data-group="desktop">
-        <div class="card-head">
-          <div>
-            <span class="badge badge-desktop">Desktop 1280x800</span>
-            <h2>Contact: Banner Atas</h2>
-            <p>Gladys: info kontak + form 2 kolom; Vanessa: bersih tanpa disclaimer + form 1 kolom</p>
-          </div>
-          <span class="route-pill">#/contact</span>
+    <section class="compare-card" data-group="desktop">
+      <div class="card-head">
+        <div>
+          <span class="badge badge-desktop">Desktop 1280x800</span>
+          <h2>Contact: Banner Atas</h2>
+          <p>Gladys: info kontak + form 2 kolom; Vanessa: bersih tanpa disclaimer + form 1 kolom</p>
         </div>
-        <div class="pair ">
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-lilac"></span>
-              Gladys (#27) - Lilac / English Teacher
-            </figcaption>
-            <img src="screenshots/gladys_contact_top.png" alt="Gladys Contact: Banner Atas" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-walnut"></span>
-              Vanessa Ivana (#28) - Cream &amp; Walnut / Bisnis &amp; HR
-            </figcaption>
-            <img src="screenshots/vanessa_contact_top.png" alt="Vanessa Contact: Banner Atas" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-        </div>
-      </section>
+        <span class="route-pill">#/contact</span>
+      </div>
+      <div class="pair ">
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-lilac"></span>
+            Gladys (#27): Lilac / English Teacher
+          </figcaption>
+          <img src="screenshots/gladys_contact_top.png" alt="Gladys Contact: Banner Atas" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-walnut"></span>
+            Vanessa Ivana (#28): Cream &amp; Walnut / Bisnis &amp; HR
+          </figcaption>
+          <img src="screenshots/vanessa_contact_top.png" alt="Vanessa Contact: Banner Atas" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+      </div>
+    </section>
 
-      <section class="compare-card" data-group="desktop">
-        <div class="card-head">
-          <div>
-            <span class="badge badge-desktop">Desktop 1280x800</span>
-            <h2>Contact: Form &amp; Footer</h2>
-            <p>Form kontak dan footer menempel di paling bawah</p>
-          </div>
-          <span class="route-pill">#/contact</span>
+    <section class="compare-card" data-group="desktop">
+      <div class="card-head">
+        <div>
+          <span class="badge badge-desktop">Desktop 1280x800</span>
+          <h2>Contact: Form &amp; Footer</h2>
+          <p>Form kontak dan footer menempel di paling bawah</p>
         </div>
-        <div class="pair ">
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-lilac"></span>
-              Gladys (#27) - Lilac / English Teacher
-            </figcaption>
-            <img src="screenshots/gladys_contact_bottom.png" alt="Gladys Contact: Form &amp; Footer" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-walnut"></span>
-              Vanessa Ivana (#28) - Cream &amp; Walnut / Bisnis &amp; HR
-            </figcaption>
-            <img src="screenshots/vanessa_contact_bottom.png" alt="Vanessa Contact: Form &amp; Footer" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-        </div>
-      </section>
+        <span class="route-pill">#/contact</span>
+      </div>
+      <div class="pair ">
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-lilac"></span>
+            Gladys (#27): Lilac / English Teacher
+          </figcaption>
+          <img src="screenshots/gladys_contact_bottom.png" alt="Gladys Contact: Form &amp; Footer" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-walnut"></span>
+            Vanessa Ivana (#28): Cream &amp; Walnut / Bisnis &amp; HR
+          </figcaption>
+          <img src="screenshots/vanessa_contact_bottom.png" alt="Vanessa Contact: Form &amp; Footer" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+      </div>
+    </section>
 
-      <section class="compare-card" data-group="mobile">
-        <div class="card-head">
-          <div>
-            <span class="badge badge-mobile">Mobile 390x844</span>
-            <h2>Mobile: Home (390x844)</h2>
-            <p>Gladys: foto bundar &amp; rata kiri; Vanessa: foto rounded &amp; hero rata tengah</p>
-          </div>
-          <span class="route-pill">#/</span>
+    <section class="compare-card" data-group="mobile">
+      <div class="card-head">
+        <div>
+          <span class="badge badge-mobile">Mobile 390x844</span>
+          <h2>Mobile: Home (390x844)</h2>
+          <p>Gladys: foto bundar &amp; rata kiri; Vanessa: foto rounded &amp; hero rata tengah</p>
         </div>
-        <div class="pair pair-mobile">
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-lilac"></span>
-              Gladys (#27) - Lilac / English Teacher
-            </figcaption>
-            <img src="screenshots/gladys_mobile_home.png" alt="Gladys Mobile: Home (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-walnut"></span>
-              Vanessa Ivana (#28) - Cream &amp; Walnut / Bisnis &amp; HR
-            </figcaption>
-            <img src="screenshots/vanessa_mobile_home.png" alt="Vanessa Mobile: Home (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-        </div>
-      </section>
+        <span class="route-pill">#/</span>
+      </div>
+      <div class="pair pair-mobile">
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-lilac"></span>
+            Gladys (#27): Lilac / English Teacher
+          </figcaption>
+          <img src="screenshots/gladys_mobile_home.png" alt="Gladys Mobile: Home (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-walnut"></span>
+            Vanessa Ivana (#28): Cream &amp; Walnut / Bisnis &amp; HR
+          </figcaption>
+          <img src="screenshots/vanessa_mobile_home.png" alt="Vanessa Mobile: Home (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+      </div>
+    </section>
 
-      <section class="compare-card" data-group="mobile">
-        <div class="card-head">
-          <div>
-            <span class="badge badge-mobile">Mobile 390x844</span>
-            <h2>Mobile: Works (390x844)</h2>
-            <p>Banner mobile + 1 ikon menu kanan</p>
-          </div>
-          <span class="route-pill">#/works</span>
+    <section class="compare-card" data-group="mobile">
+      <div class="card-head">
+        <div>
+          <span class="badge badge-mobile">Mobile 390x844</span>
+          <h2>Mobile: Works (390x844)</h2>
+          <p>Banner mobile + 1 ikon menu kanan</p>
         </div>
-        <div class="pair pair-mobile">
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-lilac"></span>
-              Gladys (#27) - Lilac / English Teacher
-            </figcaption>
-            <img src="screenshots/gladys_mobile_works.png" alt="Gladys Mobile: Works (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-walnut"></span>
-              Vanessa Ivana (#28) - Cream &amp; Walnut / Bisnis &amp; HR
-            </figcaption>
-            <img src="screenshots/vanessa_mobile_works.png" alt="Vanessa Mobile: Works (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-        </div>
-      </section>
+        <span class="route-pill">#/works</span>
+      </div>
+      <div class="pair pair-mobile">
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-lilac"></span>
+            Gladys (#27): Lilac / English Teacher
+          </figcaption>
+          <img src="screenshots/gladys_mobile_works.png" alt="Gladys Mobile: Works (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-walnut"></span>
+            Vanessa Ivana (#28): Cream &amp; Walnut / Bisnis &amp; HR
+          </figcaption>
+          <img src="screenshots/vanessa_mobile_works.png" alt="Vanessa Mobile: Works (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+      </div>
+    </section>
 
-      <section class="compare-card" data-group="mobile">
-        <div class="card-head">
-          <div>
-            <span class="badge badge-mobile">Mobile 390x844</span>
-            <h2>Mobile: Blog (390x844)</h2>
-            <p>Banner mobile + back arrow + 1 ikon menu kanan</p>
-          </div>
-          <span class="route-pill">#/blog</span>
+    <section class="compare-card" data-group="mobile">
+      <div class="card-head">
+        <div>
+          <span class="badge badge-mobile">Mobile 390x844</span>
+          <h2>Mobile: Blog (390x844)</h2>
+          <p>Banner mobile + back arrow + 1 ikon menu kanan</p>
         </div>
-        <div class="pair pair-mobile">
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-lilac"></span>
-              Gladys (#27) - Lilac / English Teacher
-            </figcaption>
-            <img src="screenshots/gladys_mobile_blog.png" alt="Gladys Mobile: Blog (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-walnut"></span>
-              Vanessa Ivana (#28) - Cream &amp; Walnut / Bisnis &amp; HR
-            </figcaption>
-            <img src="screenshots/vanessa_mobile_blog.png" alt="Vanessa Mobile: Blog (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-        </div>
-      </section>
+        <span class="route-pill">#/blog</span>
+      </div>
+      <div class="pair pair-mobile">
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-lilac"></span>
+            Gladys (#27): Lilac / English Teacher
+          </figcaption>
+          <img src="screenshots/gladys_mobile_blog.png" alt="Gladys Mobile: Blog (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-walnut"></span>
+            Vanessa Ivana (#28): Cream &amp; Walnut / Bisnis &amp; HR
+          </figcaption>
+          <img src="screenshots/vanessa_mobile_blog.png" alt="Vanessa Mobile: Blog (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+      </div>
+    </section>
 
-      <section class="compare-card" data-group="mobile">
-        <div class="card-head">
-          <div>
-            <span class="badge badge-mobile">Mobile 390x844</span>
-            <h2>Mobile: About (390x844)</h2>
-            <p>Gladys: foto bundar &amp; rata kiri; Vanessa: foto rounded &amp; rata tengah</p>
-          </div>
-          <span class="route-pill">#/about</span>
+    <section class="compare-card" data-group="mobile">
+      <div class="card-head">
+        <div>
+          <span class="badge badge-mobile">Mobile 390x844</span>
+          <h2>Mobile: About (390x844)</h2>
+          <p>Gladys: foto bundar &amp; rata kiri; Vanessa: foto rounded &amp; rata tengah</p>
         </div>
-        <div class="pair pair-mobile">
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-lilac"></span>
-              Gladys (#27) - Lilac / English Teacher
-            </figcaption>
-            <img src="screenshots/gladys_mobile_about.png" alt="Gladys Mobile: About (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-walnut"></span>
-              Vanessa Ivana (#28) - Cream &amp; Walnut / Bisnis &amp; HR
-            </figcaption>
-            <img src="screenshots/vanessa_mobile_about.png" alt="Vanessa Mobile: About (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-        </div>
-      </section>
+        <span class="route-pill">#/about</span>
+      </div>
+      <div class="pair pair-mobile">
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-lilac"></span>
+            Gladys (#27): Lilac / English Teacher
+          </figcaption>
+          <img src="screenshots/gladys_mobile_about.png" alt="Gladys Mobile: About (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-walnut"></span>
+            Vanessa Ivana (#28): Cream &amp; Walnut / Bisnis &amp; HR
+          </figcaption>
+          <img src="screenshots/vanessa_mobile_about.png" alt="Vanessa Mobile: About (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+      </div>
+    </section>
 
-      <section class="compare-card" data-group="mobile">
-        <div class="card-head">
-          <div>
-            <span class="badge badge-mobile">Mobile 390x844</span>
-            <h2>Mobile: Contact (390x844)</h2>
-            <p>Banner kontak mobile + form 1 kolom tanpa disclaimer</p>
-          </div>
-          <span class="route-pill">#/contact</span>
+    <section class="compare-card" data-group="mobile">
+      <div class="card-head">
+        <div>
+          <span class="badge badge-mobile">Mobile 390x844</span>
+          <h2>Mobile: Contact (390x844)</h2>
+          <p>Banner kontak mobile + form 1 kolom tanpa disclaimer</p>
         </div>
-        <div class="pair pair-mobile">
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-lilac"></span>
-              Gladys (#27) - Lilac / English Teacher
-            </figcaption>
-            <img src="screenshots/gladys_mobile_contact.png" alt="Gladys Mobile: Contact (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
-          <figure class="shot-box">
-            <figcaption>
-              <span class="dot dot-walnut"></span>
-              Vanessa Ivana (#28) - Cream &amp; Walnut / Bisnis &amp; HR
-            </figcaption>
-            <img src="screenshots/vanessa_mobile_contact.png" alt="Vanessa Mobile: Contact (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
-          </figure>
+        <span class="route-pill">#/contact</span>
+      </div>
+      <div class="pair pair-mobile">
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-lilac"></span>
+            Gladys (#27): Lilac / English Teacher
+          </figcaption>
+          <img src="screenshots/gladys_mobile_contact.png" alt="Gladys Mobile: Contact (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+        <figure class="shot-box">
+          <figcaption>
+            <span class="dot dot-walnut"></span>
+            Vanessa Ivana (#28): Cream &amp; Walnut / Bisnis &amp; HR
+          </figcaption>
+          <img src="screenshots/vanessa_mobile_contact.png" alt="Vanessa Mobile: Contact (390x844)" loading="lazy" onclick="openZoom(this.src, this.alt)">
+        </figure>
+      </div>
+    </section>
+    </div>
+
+    <!-- Panel Panduan Setup dari 0 -->
+    <div id="panel-guide" class="guide-wrap hidden">
+      <div class="guide-intro">
+        <h2>Panduan Setup Project Flutter Web dari 0 (Ramah Pemula)</h2>
+        <p class="sub" style="font-size:14.5px; margin-top:6px;">
+          Ikuti langkah 1 sampai 8 secara berurutan agar source code Gladys (<code class="inline">gladys_portfolio</code>)
+          atau Vanessa (<code class="inline">vanessa_portfolio</code>) bisa langsung jalan di laptop Anda.
+          Seluruh perintah memiliki tombol <strong>Salin</strong> di pojok kanan kotak.
+        </p>
+        <div class="note-box">
+          <strong>Yang dibutuhkan sebelum mulai:</strong> Laptop/PC dengan koneksi internet, browser <strong>Google Chrome</strong>,
+          dan ruang kosong disk sekitar <strong>5 GB</strong> (untuk Flutter SDK dan package). Anda <strong>tidak perlu</strong>
+          menginstall Visual Studio C++ atau Android Emulator karena proyek ini dijalankan sebagai <strong>Flutter Web</strong>.
         </div>
-      </section>
+      </div>
+
+      <article class="guide-step">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <h3>Install Flutter SDK &amp; Tambahkan ke PATH</h3>
+        </div>
+        <p>Pilih sistem operasi laptop Anda:</p>
+        <div class="os-tabs">
+          <button class="os-btn active" data-os="windows">Windows</button>
+          <button class="os-btn" data-os="macos">macOS</button>
+        </div>
+
+        <div class="os-panel" data-os-panel="windows">
+          <ol>
+            <li>Unduh <strong>Flutter SDK (stable) untuk Windows</strong> dari situs resmi: <a href="https://docs.flutter.dev/get-started/install/windows/web" target="_blank" rel="noopener noreferrer">docs.flutter.dev/get-started/install/windows/web</a>.</li>
+            <li>Ekstrak file zip Flutter ke folder pendek tanpa spasi, misalnya: <code class="inline">C:\src\flutter</code> (hindari <code class="inline">C:\Program Files\</code>).</li>
+            <li>Tekan tombol Windows, ketik <strong>Edit the system environment variables</strong>, lalu klik <strong>Environment Variables</strong>.</li>
+            <li>Pada bagian <strong>User variables</strong>, pilih <strong>Path</strong> &gt; <strong>Edit</strong> &gt; <strong>New</strong>, lalu tambahkan path berikut:</li>
+          </ol>
+          <div class="code-box"><button class="copy-btn" onclick="copyCode(this)">Salin</button>C:\src\flutter\bin</div>
+          <ol start="5">
+            <li>Klik <strong>OK</strong> pada semua jendela, lalu <strong>tutup dan buka ulang</strong> PowerShell / CMD / VS Code.</li>
+          </ol>
+        </div>
+
+        <div class="os-panel hidden" data-os-panel="macos">
+          <ol>
+            <li>Unduh <strong>Flutter SDK (stable) untuk macOS</strong> (pilih Apple Silicon atau Intel sesuai Mac Anda) dari: <a href="https://docs.flutter.dev/get-started/install/macos/web" target="_blank" rel="noopener noreferrer">docs.flutter.dev/get-started/install/macos/web</a>.</li>
+            <li>Ekstrak ke folder misalnya <code class="inline">~/development/flutter</code>.</li>
+            <li>Tambahkan Flutter ke PATH di terminal (zsh):</li>
+          </ol>
+          <div class="code-box"><button class="copy-btn" onclick="copyCode(this)">Salin</button>echo 'export PATH="$HOME/development/flutter/bin:$PATH"' &gt;&gt; ~/.zshrc
+source ~/.zshrc</div>
+        </div>
+
+        <p><strong>Cek apakah Flutter sudah berhasil terpasang:</strong></p>
+        <div class="code-box"><button class="copy-btn" onclick="copyCode(this)">Salin</button>flutter --version
+flutter doctor</div>
+        <div class="note-box">
+          Pastikan baris <strong>Flutter</strong> dan <strong>Chrome</strong> bertanda centang hijau (<code class="inline">[✓]</code>).
+          Jika muncul tanda silang pada <strong>Visual Studio</strong> atau <strong>Android toolchain</strong>, abaikan saja karena kita hanya menjalankan versi <strong>Web (Chrome)</strong>.
+        </div>
+      </article>
+
+      <article class="guide-step">
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <h3>Install Editor (VS Code) &amp; Google Chrome</h3>
+        </div>
+        <ol>
+          <li>Pastikan <strong>Google Chrome</strong> sudah terpasang di laptop Anda.</li>
+          <li>Install <strong>Visual Studio Code (VS Code)</strong> dari <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">code.visualstudio.com</a> (lebih ringan untuk pemula dibanding Android Studio).</li>
+          <li>Buka VS Code, klik ikon <strong>Extensions</strong> (<code class="inline">Ctrl + Shift + X</code>), cari <strong>Flutter</strong> (publisher: <em>Dart Code</em>), lalu klik <strong>Install</strong>. Ekstensi <strong>Dart</strong> akan otomatis ikut terpasang.</li>
+          <li>(Opsional) Jika kampus menggunakan <strong>Android Studio</strong>, buka Android Studio &gt; <strong>Plugins</strong> &gt; install plugin <strong>Flutter</strong> dan restart.</li>
+        </ol>
+      </article>
+
+      <article class="guide-step">
+        <div class="step-head">
+          <span class="step-num">3</span>
+          <h3>Download &amp; Ekstrak File Source Code (.zip)</h3>
+        </div>
+        <ol>
+          <li>Klik salah satu tombol download di atas:
+            <ul>
+              <li><strong>Gladys (#27):</strong> <a href="Gladys_Portfolio_Flutter_Web.zip" download="Gladys_Portfolio_Flutter_Web.zip">Gladys_Portfolio_Flutter_Web.zip</a> (0.95 MB)</li>
+              <li><strong>Vanessa (#28):</strong> <a href="Vanessa_Portfolio_Flutter_Web.zip" download="Vanessa_Portfolio_Flutter_Web.zip">Vanessa_Portfolio_Flutter_Web.zip</a> (1.46 MB)</li>
+            </ul>
+          </li>
+          <li>Klik kanan file <code class="inline">.zip</code> yang sudah diunduh &gt; pilih <strong>Extract All...</strong> (jangan dibuka langsung dari dalam zip!).</li>
+          <li>Simpan hasil ekstrak di folder yang mudah ditemukan, misalnya <code class="inline">C:\flutter_projects\</code>.</li>
+          <li>Buka folder hasil ekstrak di VS Code: <strong>File &gt; Open Folder...</strong> &gt; pilih folder <code class="inline">gladys_portfolio</code> atau <code class="inline">vanessa_portfolio</code> (folder yang langsung berisi <code class="inline">pubspec.yaml</code> dan folder <code class="inline">lib</code>).</li>
+        </ol>
+        <div class="note-box">
+          <strong>Penting:</strong> File zip ini sengaja tidak menyertakan folder cache <code class="inline">build/</code> dan <code class="inline">.dart_tool/</code> agar ukuran file kecil dan bersih. Keduanya akan otomatis dibuat ulang oleh Flutter pada Langkah 4.
+        </div>
+      </article>
+
+      <article class="guide-step">
+        <div class="step-head">
+          <span class="step-num">4</span>
+          <h3>Install Dependencies &amp; Jalankan Website di Chrome</h3>
+        </div>
+        <p>Di dalam VS Code, buka terminal dengan <code class="inline">Ctrl + `</code> (atau menu <strong>Terminal &gt; New Terminal</strong>), lalu pastikan terminal berada di dalam folder proyek (yang ada <code class="inline">pubspec.yaml</code>).</p>
+        <p><strong>4a. Unduh package yang dipakai proyek</strong> (perlu internet saat pertama kali saja):</p>
+        <div class="code-box"><button class="copy-btn" onclick="copyCode(this)">Salin</button>flutter pub get</div>
+        <p><strong>4b. Jalankan website di Google Chrome:</strong></p>
+        <div class="code-box"><button class="copy-btn" onclick="copyCode(this)">Salin</button>flutter run -d chrome</div>
+        <p>Tunggu sekitar 15 sampai 45 detik hingga jendela Chrome terbuka otomatis menampilkan website portofolio.</p>
+        <ul>
+          <li>Tekan <strong><code class="inline">r</code></strong> di terminal untuk <strong>Hot Reload</strong> (lihat perubahan teks/warna secara instan).</li>
+          <li>Tekan <strong><code class="inline">R</code></strong> (huruf besar) untuk <strong>Hot Restart</strong> (jika Anda mengubah rute atau file <code class="inline">assets</code>).</li>
+          <li>Tekan <strong><code class="inline">q</code></strong> di terminal untuk <strong>berhenti</strong> menjalankan server lokal.</li>
+        </ul>
+      </article>
+
+      <article class="guide-step">
+        <div class="step-head">
+          <span class="step-num">5</span>
+          <h3>Cek Error &amp; Build Versi Final (Siap Upload / Hosting)</h3>
+        </div>
+        <p>Sebelum mengumpulkan tugas atau mengupload ke internet, jalankan pengecekan dan build rilis:</p>
+        <div class="code-box"><button class="copy-btn" onclick="copyCode(this)">Salin</button>flutter analyze
+flutter test
+flutter build web --release</div>
+        <p>Setelah selesai, hasil website siap pakai berada di folder <code class="inline">build/web/</code>.</p>
+        <p><strong>Cara menayangkan online secara gratis (pilih salah satu):</strong></p>
+        <ul>
+          <li><strong>Netlify Drop:</strong> buka <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer">app.netlify.com/drop</a> lalu drag-and-drop isi folder <code class="inline">build/web</code>.</li>
+          <li><strong>Cloudflare Pages:</strong> buat project Direct Upload lalu upload folder <code class="inline">build/web</code>.</li>
+          <li><strong>GitHub Pages / Vercel:</strong> push isi repo ke GitHub, atau upload output <code class="inline">build/web</code>.</li>
+        </ul>
+        <p><strong>Untuk mengetes hasil <code class="inline">build/web</code> secara lokal tanpa menjalankan <code class="inline">flutter run</code>:</strong></p>
+        <div class="code-box"><button class="copy-btn" onclick="copyCode(this)">Salin</button>python -m http.server 8080 --bind 127.0.0.1 --directory build/web</div>
+        <p>Lalu buka <code class="inline">http://127.0.0.1:8080</code> di Chrome.</p>
+      </article>
+
+      <article class="guide-step">
+        <div class="step-head">
+          <span class="step-num">6</span>
+          <h3>Struktur Folder &amp; Cara Edit Konten / Warna / Foto</h3>
+        </div>
+        <p>Kedua proyek memakai struktur sederhana yang mudah dijelaskan saat presentasi:</p>
+        <table class="folder-table">
+          <thead>
+            <tr>
+              <th>File / Folder</th>
+              <th>Fungsi</th>
+              <th>Kalau Mau Diedit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code class="inline">lib/component.dart</code></td>
+              <td>Pusat warna (<code class="inline">AppColors</code>), semua teks &amp; data (<code class="inline">GladysData</code> / <code class="inline">VanessaData</code>), kartu, form kontak, footer, dan <code class="inline">StickyFooterScrollView</code>.</td>
+              <td><strong>Paling sering diedit.</strong> Ganti warna, nama, deskripsi, link, atau isi blog cukup di sini.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">lib/main.dart</code></td>
+              <td>Titik awal aplikasi, font Google (<code class="inline">Lora</code> / <code class="inline">Playfair Display</code>), dan <code class="inline">ThemeData</code>.</td>
+              <td>Ubah judul tab browser di <code class="inline">title</code> dan tema dasar.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">lib/routes.dart</code></td>
+              <td>Daftar rute (<code class="inline">/</code>, <code class="inline">/works</code>, <code class="inline">/blog</code>, <code class="inline">/about</code>, <code class="inline">/contact</code>) dan pemisah Desktop/Mobile (<code class="inline">maxWidth &gt; 800</code>).</td>
+              <td>Tambah halaman baru atau ubah batas lebar responsif.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">lib/NavBar.dart</code></td>
+              <td>Navbar Desktop, tombol kembali Blog, tombol menu kanan, dan Drawer.</td>
+              <td>Ubah nama label menu atau isi drawer profil.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">lib/webmain.dart</code> &amp; <code class="inline">lib/mobilemain.dart</code></td>
+              <td>Halaman Home untuk layar Desktop dan Mobile.</td>
+              <td>Ubah susunan bagian Hero, About, Skills, dan Contact.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">lib/Web/*</code> &amp; <code class="inline">lib/Mobile/*</code></td>
+              <td>Halaman <code class="inline">works.dart</code>, <code class="inline">blog.dart</code>, <code class="inline">about.dart</code>, <code class="inline">contact.dart</code> dengan <code class="inline">NestedScrollView</code> + <code class="inline">SliverAppBar</code>.</td>
+              <td>Ubah tinggi banner (<code class="inline">expandedHeight</code>) atau susunan kartu.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">assets/images/</code></td>
+              <td>Foto profil dan 3 gambar banner (<code class="inline">works_banner.jpg</code>, <code class="inline">blog_banner.jpg</code>, <code class="inline">contact_banner.jpg</code>).</td>
+              <td>Ganti file gambar dengan nama sama agar langsung tampil, atau daftarkan nama baru di <code class="inline">pubspec.yaml</code>.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">web/index.html</code></td>
+              <td>Judul tab browser (<code class="inline">&lt;title&gt;</code>) dan deskripsi web.</td>
+              <td>Ubah judul tab browser saat halaman dimuat.</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="guide-step">
+        <div class="step-head">
+          <span class="step-num">7</span>
+          <h3>Solusi Masalah yang Sering Dialami Pemula (Troubleshooting)</h3>
+        </div>
+        <div class="trouble-item">
+          <strong>1. Muncul error: 'flutter' is not recognized as an internal or external command</strong>
+          Folder <code class="inline">C:\src\flutter\bin</code> belum masuk ke Environment Variables <strong>Path</strong>, atau terminal belum ditutup lalu dibuka ulang setelah menambah Path. Ulangi Langkah 1 lalu restart VS Code.
+        </div>
+        <div class="trouble-item">
+          <strong>2. Di flutter doctor muncul [X] Visual Studio - develop Windows apps</strong>
+          Aman diabaikan. Visual Studio hanya dipakai kalau Anda membuat aplikasi Windows <code class="inline">.exe</code>. Untuk menjalankan <strong>Flutter Web</strong> cukup pastikan <strong>Flutter</strong> dan <strong>Chrome</strong> centang hijau (<code class="inline">[✓]</code>).
+        </div>
+        <div class="trouble-item">
+          <strong>3. Muncul error package / font / dependency saat pertama run</strong>
+          Jalankan perintah berikut di terminal (pastikan internet aktif), lalu coba run ulang:
+          <div class="code-box"><button class="copy-btn" onclick="copyCode(this)">Salin</button>flutter clean
+flutter pub get
+flutter run -d chrome</div>
+        </div>
+        <div class="trouble-item">
+          <strong>4. Gambar profil atau banner tidak muncul / error Unable to load asset</strong>
+          Cek bahwa nama file di <code class="inline">assets/images/</code> sama persis (huruf besar/kecil berpengaruh), pastikan baris <code class="inline">- assets/images/</code> masih ada di <code class="inline">pubspec.yaml</code> dengan indentasi spasi yang benar, lalu hentikan dan jalankan ulang <code class="inline">flutter run -d chrome</code>.
+        </div>
+        <div class="trouble-item">
+          <strong>5. Perubahan terbaru belum terlihat setelah rebuild</strong>
+          Lakukan hard refresh di Chrome dengan menekan <code class="inline">Ctrl + Shift + R</code> agar cache browser terbarui.
+        </div>
+        <div class="trouble-item">
+          <strong>6. Form kontak sudah dikirim tapi belum masuk ke email / database</strong>
+          Memang saat ini form kontak melakukan validasi input dan menampilkan notifikasi konfirmasi lokal (<code class="inline">SnackBar</code>) karena belum disambungkan ke backend/Firebase. Jika nanti diminta dihubungkan ke Firebase/Email, cukup tambahkan logika pengiriman di dalam fungsi <code class="inline">_submitForm()</code> pada <code class="inline">lib/component.dart</code>.
+        </div>
+      </article>
+
+      <article class="guide-step">
+        <div class="step-head">
+          <span class="step-num">8</span>
+          <h3>Checklist Cepat Sebelum Presentasi / Kumpul Tugas</h3>
+        </div>
+        <ul>
+          <li><code class="inline">flutter analyze</code> menampilkan <strong>No issues found!</strong></li>
+          <li><code class="inline">flutter test</code> menampilkan <strong>All tests passed!</strong></li>
+          <li>Semua 5 menu (<code class="inline">Home</code>, <code class="inline">Works</code>, <code class="inline">Blog</code>, <code class="inline">About</code>, <code class="inline">Contact</code>) sudah dicoba di layar lebar dan layar kecil (HP).</li>
+          <li>Efek scroll banner <code class="inline">SliverAppBar</code> di halaman <code class="inline">Works</code>, <code class="inline">Blog</code>, dan <code class="inline">Contact</code> berjalan mulus tanpa double scroll.</li>
+          <li>Footer menempel rapi di paling bawah meskipun artikel <code class="inline">Blog</code> ditutup.</li>
+          <li>Siapkan link live (jika di-deploy) atau folder hasil ekstrak <code class="inline">.zip</code> beserta <code class="inline">build/web</code>.</li>
+        </ul>
+      </article>
+    </div>
   </main>
 
   <div class="lightbox" id="lightbox" onclick="closeZoom()" role="dialog" aria-label="Perbesar gambar">
@@ -726,6 +1212,22 @@
   </div>
 
   <script>
+    // Tab utama: Perbandingan vs Panduan Setup
+    const mainTabs = document.querySelectorAll('.tab-btn');
+    const panelCompare = document.getElementById('panel-compare');
+    const panelGuide = document.getElementById('panel-guide');
+    mainTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        mainTabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        panelCompare.classList.toggle('hidden', target !== 'compare');
+        panelGuide.classList.toggle('hidden', target !== 'guide');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Filter Desktop / Mobile
     const buttons = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('.compare-card');
     buttons.forEach(btn => {
@@ -739,6 +1241,48 @@
       });
     });
 
+    // Tab OS di Panduan Setup
+    const osBtns = document.querySelectorAll('.os-btn');
+    const osPanels = document.querySelectorAll('.os-panel');
+    osBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        osBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const os = btn.dataset.os;
+        osPanels.forEach(p => {
+          p.classList.toggle('hidden', p.dataset.osPanel !== os);
+        });
+      });
+    });
+
+    // Tombol salin perintah
+    function copyCode(btn) {
+      const box = btn.parentElement;
+      const text = box.textContent.replace(btn.textContent, '').trim();
+      const markDone = () => {
+        const original = btn.textContent;
+        btn.textContent = 'Tersalin!';
+        setTimeout(() => { btn.textContent = original; }, 1400);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(markDone).catch(() => fallbackCopy(text, markDone));
+      } else {
+        fallbackCopy(text, markDone);
+      }
+    }
+    function fallbackCopy(text, done) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch {}
+      document.body.removeChild(ta);
+      done();
+    }
+
+    // Lightbox zoom gambar
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     function openZoom(src, alt) {
